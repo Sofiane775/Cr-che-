@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crèche Alif · Riad Cité, Ouled Moussa (Boumerdès)</title>
+<meta name="description" content="Crèche Alif accueille les enfants de 3 à 6 ans à la résidence Riad Cité, Immeuble L, Ouled Moussa (Boumerdès). روضة ألف للأطفال من 3 إلى 6 سنوات، إقامة رياض سيتي، أولاد موسى، بومرداس.">
+<meta property="og:title" content="Crèche Alif · روضة ألف">
+<meta property="og:description" content="Accueil des enfants de 3 à 6 ans · Résidence Riad Cité, Immeuble L, Ouled Moussa, Boumerdès.">
+<meta name="theme-color" content="#0B7A43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B7A43'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E%D8%A3%3C/text%3E%3Ccircle cx='52' cy='12' r='7' fill='%23D21034'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-bhaijaan-2@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/800.css">
+<style>
+:root{
+  /* Couleurs de l'Algérie + un doré pour la touche enfantine */
+  --green:#0B7A43; --green-d:#005A2F; --green-l:#E3F3EA;
+  --red:#D21034; --red-d:#A00C27; --red-l:#FCE4E8;
+  --white:#FFFFFF; --gold:#F2B233; --gold-d:#C98A12;
+  --cream:#FAFAF6; --ink:#17302A; --ink-soft:#4F6560;
+  --card:rgba(255,255,255,.8);
+  --r-lg:32px; --r-md:22px;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 20px 40px -18px rgba(10,60,40,.28), 0 4px 12px -4px rgba(10,60,40,.08);
+  --head:'Fredoka','Baloo Bhaijaan 2',system-ui,sans-serif;
+  --body:'Nunito','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar-head:'Baloo Bhaijaan 2','Tajawal',sans-serif;
+  --ar-body:'Tajawal','Baloo Bhaijaan 2',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:
+  radial-gradient(1100px 700px at 90% -10%, #DDF1E5 0%, transparent 60%),
+  radial-gradient(800px 600px at -10% 45%, #FDECEE 0%, transparent 60%),
+  radial-gradient(900px 700px at 110% 85%, #E6F5EC 0%, transparent 60%),
+  var(--cream);
+  line-height:1.6;overflow-x:hidden;min-height:100vh}
+img,svg{display:block}
+a{color:inherit}
+.ar{font-family:var(--ar-head);direction:rtl;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate;direction:ltr}
+
+/* flag ribbon */
+.flagbar{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;background:linear-gradient(90deg,var(--green) 0 50%,#fff 50% 100%);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.flagbar::after{content:"";position:absolute;left:50%;top:0;width:44px;height:5px;margin-left:-22px;background:var(--red);border-radius:0 0 6px 6px}
+
+/* ---------- 3D canvas ---------- */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .2s}
+main,header,footer{position:relative;z-index:1}
+.no3d #scene{display:none}
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
+.no3d .blobs{display:block}
+.blobs i{position:absolute;border-radius:50%;opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:180px;height:180px;background:var(--green);right:6%;top:12%;opacity:.25}
+.blobs i:nth-child(2){width:110px;height:110px;background:var(--red);right:24%;top:52%;opacity:.25;animation-delay:-4s}
+.blobs i:nth-child(3){width:90px;height:90px;background:var(--gold);left:4%;top:70%;opacity:.35;animation-delay:-8s}
+@keyframes drift{to{transform:translate(20px,-30px) scale(1.08)}}
+
+/* ---------- layout ---------- */
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(70px,10vw,130px) 0;scroll-margin-top:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--green) 50%,var(--red) 50%)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:14px 0 16px}
+.lead{font-size:clamp(1.02rem,1.5vw,1.15rem);color:var(--ink-soft);max-width:60ch}
+.section-head{margin-bottom:clamp(34px,5vw,56px)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.center .eyebrow::after{content:"";width:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--red) 50%,var(--green) 50%)}
+
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:50;padding:16px 0 14px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 16px;padding-inline:16px 12px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -18px rgba(10,60,40,.4)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.25rem}
+.logo{position:relative;flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#139256,var(--green));color:#fff;font-family:var(--ar-head);font-size:1.7rem;line-height:1;padding-top:6px;box-shadow:0 6px 0 var(--green-d),0 10px 20px -6px rgba(11,122,67,.6);transform:rotate(-6deg)}
+.logo::after{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2.5px solid #fff}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;color:var(--ink-soft);letter-spacing:.02em;margin-top:-2px}
+.links{display:flex;gap:4px;list-style:none}
+.links a{text-decoration:none;font-weight:700;font-size:.95rem;padding:9px 14px;border-radius:999px;transition:background .2s}
+.links a:hover{background:var(--green-l)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{height:44px;min-width:64px;padding:0 14px;border-radius:999px;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:800;font-size:.95rem;cursor:pointer;font-family:var(--ar-body);box-shadow:0 4px 0 var(--green-l);transition:transform .15s}
+.lang:hover{transform:translateY(-2px)}
+.lang[data-to="fr"]{font-family:var(--body)}
+.btn{--bg:var(--green);--sh:var(--green-d);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:1rem;color:#fff;background:var(--bg);padding:14px 24px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 5px 0 var(--sh),0 14px 24px -10px rgba(10,60,40,.45);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--sh),0 18px 28px -10px rgba(10,60,40,.45)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh),0 6px 12px -8px rgba(10,60,40,.45)}
+.btn.red{--bg:var(--red);--sh:var(--red-d)}
+.btn.ghost{--bg:#fff;--sh:#D9E6DE;color:var(--ink)}
+.btn.sm{padding:10px 18px;font-size:.92rem}
+.btn svg{width:18px;height:18px;flex:none}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #D9E6DE;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--ink);position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 80px);display:flex;align-items:center;padding-top:30px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.4vw,5.6rem);margin:18px 0 22px}
+.hero h1 .hl{position:relative;display:inline-block;color:var(--red)}
+.hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.2em;background:var(--green);border-radius:20px;z-index:-1;opacity:.85;transform:rotate(-1.5deg)}
+.hero .lead{font-size:clamp(1.08rem,1.8vw,1.28rem);margin-bottom:30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 6px 18px -12px rgba(10,60,40,.4);font-weight:700;font-size:.92rem;backdrop-filter:blur(8px)}
+.chip b{width:10px;height:10px;border-radius:50%;background:var(--c,var(--green));flex:none}
+.hero-badge{justify-self:end;align-self:end;margin-bottom:6vh;max-width:280px;padding:20px 22px;border-radius:var(--r-md);background:var(--card);backdrop-filter:blur(12px);border:1px solid #fff;box-shadow:var(--shadow);transform:rotate(3deg);border-top:5px solid var(--green)}
+.hero-badge .big{font-family:var(--ar-head);font-size:3rem;line-height:1.1;color:var(--green)}
+.hero-badge .big span{color:var(--red)}
+.hero-badge p{font-size:.95rem;color:var(--ink-soft);margin-top:6px}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:28px;height:44px;border:2.5px solid rgba(23,48,42,.3);border-radius:16px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--red);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- glass cards + 3D tilt ---------- */
+.card{position:relative;background:var(--card);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.95);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.active{transition:transform .08s linear}
+.pop{transform:translateZ(38px)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt.active::after{opacity:1}
+
+.facts{margin-top:-40px;padding:0 0 20px}
+.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{padding:22px 24px;display:flex;gap:16px;align-items:center;text-decoration:none}
+.ico{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 72%,#000 28%)}
+.ico svg{width:26px;height:26px}
+.fact small{display:block;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.fact strong{font-family:var(--head);font-size:1.2rem;font-weight:600;line-height:1.25}
+
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feature{padding:30px 26px 32px;overflow:hidden}
+.feature .cube{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-family:var(--head);font-size:2.2rem;font-weight:700;color:var(--fg,#fff);background:var(--c);margin-bottom:22px;box-shadow:0 8px 0 var(--sh,color-mix(in srgb,var(--c) 72%,#000 28%)),0 18px 26px -12px rgba(10,60,40,.4)}
+.feature .cube.ar{font-family:var(--ar-head);padding-top:8px}
+.feature h3{font-size:1.4rem;margin-bottom:10px}
+.feature p{color:var(--ink-soft);font-size:.98rem}
+.feature .glow{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--gc,var(--c));opacity:.1;inset-inline-end:-50px;bottom:-60px}
+
+.snack{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.note{padding:36px 34px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(252,228,232,.75));border-inline-start:6px solid var(--red)}
+.note .tag{align-self:flex-start;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:var(--red-l);color:var(--red-d);margin-bottom:18px}
+.note h3{font-size:1.9rem;margin-bottom:12px}
+.note p{color:var(--ink-soft)}
+.bag{padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center}
+.bag-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.bag-head h3{font-size:1.45rem}
+.bag-head span{font-weight:800;font-size:.85rem;color:var(--green);background:var(--green-l);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.item{border-radius:var(--r-md);padding:22px 14px 20px;text-align:center;background:#fff;border:2px dashed color-mix(in srgb,var(--c) 50%,#fff);transition:transform .25s}
+.item:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.item .em{font-size:2.6rem;line-height:1;display:block;margin-bottom:12px;filter:drop-shadow(0 8px 6px rgba(10,60,40,.18))}
+.item strong{display:block;font-family:var(--head);font-weight:600;font-size:1.08rem}
+.item small{color:var(--ink-soft);font-size:.86rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{padding:34px 28px 30px}
+.step .num{font-family:var(--head);font-weight:700;font-size:1.3rem;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:var(--fg,#fff);background:var(--c);margin-bottom:18px;box-shadow:0 5px 0 var(--sh,color-mix(in srgb,var(--c) 72%,#000 28%))}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.step p{color:var(--ink-soft);font-size:.98rem}
+.banner{margin-top:26px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,var(--green-d),var(--green));color:#fff;border:0;overflow:hidden}
+.banner::before{content:"";position:absolute;inset-inline-end:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.banner p{max-width:62ch;color:#DDF1E5;position:relative}
+.banner strong{font-family:var(--head);font-weight:600;font-size:1.3rem;display:block;color:#fff;margin-bottom:4px}
+.banner .btn{position:relative}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:24px}
+.contact-list{padding:16px;display:flex;flex-direction:column;gap:6px}
+.c-row{display:flex;gap:16px;align-items:center;padding:16px;border-radius:var(--r-md);text-decoration:none;transition:background .2s}
+a.c-row:hover{background:var(--green-l)}
+.c-row small{display:block;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.c-row strong{font-weight:800;font-size:1.06rem;word-break:break-word}
+.socials{display:flex;gap:10px;flex-wrap:wrap;padding:10px 16px 14px}
+.map{overflow:hidden;min-height:380px;padding:10px;display:flex;flex-direction:column}
+.map iframe{flex:1;width:100%;min-height:340px;border:0;border-radius:24px}
+.map .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 10px 4px;font-size:.9rem;color:var(--ink-soft);flex-wrap:wrap}
+.map .cap a{font-weight:800;color:var(--green)}
+
+footer{padding:40px 0 50px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:var(--r-lg);background:rgba(255,255,255,.7);border:1px solid #fff;backdrop-filter:blur(10px);border-bottom:5px solid var(--green)}
+.foot p{color:var(--ink-soft);font-size:.92rem}
+
+.rv{opacity:0;translate:0 34px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* ---------- Arabe / RTL ---------- */
+[dir=rtl] body{font-family:var(--ar-body)}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand,[dir=rtl] .fact strong,[dir=rtl] .item strong,[dir=rtl] .banner strong{font-family:var(--ar-head)}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] .eyebrow,[dir=rtl] .fact small,[dir=rtl] .c-row small,[dir=rtl] .note .tag{text-transform:none;font-size:.95rem}
+[dir=rtl] .hero h1{line-height:1.35;font-size:clamp(2.6rem,7vw,5.2rem)}
+[dir=rtl] h2{line-height:1.3}
+[dir=rtl] h3{line-height:1.4}
+[dir=rtl] .lead,[dir=rtl] p{line-height:1.85}
+[dir=rtl] .brand small{font-family:var(--ar-body)}
+[dir=rtl] .hero-badge{transform:rotate(-3deg)}
+[dir=rtl] .logo{transform:rotate(6deg)}
+[dir=rtl] .logo::after{right:auto;left:-5px}
+[dir=rtl] .item:hover{transform:translateY(-6px) rotate(1.5deg)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .snack,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-badge{display:none}
+}
+@media (max-width:860px){
+  .links{position:fixed;top:86px;left:20px;right:20px;flex-direction:column;padding:12px;border-radius:24px;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(10,60,40,.4);opacity:0;pointer-events:none;transform:translateY(-10px) scale(.98);transition:.25s}
+  .links a{display:block;padding:14px 16px;font-size:1.05rem}
+  .menu-open .links{opacity:1;pointer-events:auto;transform:none}
+  .burger{display:grid}
+  .nav-cta{display:none}
+  .facts{margin-top:0}
+  .facts-grid,.steps{grid-template-columns:1fr}
+  .hero{min-height:auto;padding:60px 0 90px}
+  .hero-copy{position:relative}
+  .hero-copy::before{content:"";position:absolute;inset:-30px -20px;z-index:-1;background:radial-gradient(closest-side,rgba(250,250,246,.92),rgba(250,250,246,.55) 70%,transparent);filter:blur(6px)}
+  .scroll-hint{display:none}
+}
+@media (max-width:560px){
+  .grid-4{grid-template-columns:1fr}
+  .bag{grid-template-columns:1fr;padding:22px}
+  .item{display:flex;align-items:center;gap:16px;text-align:start;padding:16px 18px}
+  .item .em{margin:0;font-size:2.2rem}
+  .cta-row .btn{flex:1 1 100%}
+  .brand small{display:none}
+  .note{padding:28px 24px}
+  .lang{min-width:54px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;translate:none;transition:none}
+  .scroll-hint::after,.blobs i{animation:none}
+  .tilt{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="flagbar" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#accueil">
+      <span class="logo" aria-hidden="true">أ</span>
+      <span><span data-i18n="brand">Crèche Alif</span><small data-i18n="brandSub">Riad Cité · Ouled Moussa</small></span>
+    </a>
+    <ul class="links" id="menu">
+      <li><a href="#approche" data-i18n="nav1">Notre approche</a></li>
+      <li><a href="#gouter" data-i18n="nav2">Le goûter</a></li>
+      <li><a href="#inscriptions" data-i18n="nav3">Inscriptions</a></li>
+      <li><a href="#contact" data-i18n="nav4">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn sm nav-cta" href="tel:+213562866722">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <bdi>0562 86 67 22</bdi></a>
+      <button class="lang" id="lang" type="button" data-to="ar" lang="ar" aria-label="Lire en arabe">عربي</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow rv" data-i18n="heroEyebrow">Crèche · 3 à 6 ans</span>
+        <h1 class="rv d1" data-i18n="heroTitle">Ici, tout commence par <span class="hl">Alif</span>.</h1>
+        <p class="lead rv d2" data-i18n="heroLead">Comme la première lettre de l’alphabet, Alif accompagne les premiers pas de votre enfant : un lieu chaleureux pour jouer, découvrir et grandir, au cœur de la résidence Riad Cité à Ouled Moussa.</p>
+        <div class="cta-row rv d3">
+          <a class="btn red" href="tel:+213562866722">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span data-i18n="ctaCall">Appeler la crèche</span></a>
+          <a class="btn ghost" href="#inscriptions" data-i18n="ctaVisit">Inscriptions &amp; visites</a>
+        </div>
+        <div class="chips rv d3">
+          <span class="chip"><b style="--c:var(--green)"></b><span data-i18n="chip1">Enfants de 3 à 6 ans</span></span>
+          <span class="chip"><b style="--c:var(--red)"></b><span data-i18n="chip2">Résidence Riad Cité · Imm. L</span></span>
+          <span class="chip"><b style="--c:var(--gold)"></b><span data-i18n="chip3">Ouled Moussa, Boumerdès</span></span>
+        </div>
+      </div>
+      <aside class="hero-badge rv d3" aria-hidden="true">
+        <div class="big" dir="rtl">أ <span>ب</span> ت</div>
+        <p data-i18n="badge">Touchez ou cliquez les cubes : ils aiment jouer eux aussi.</p>
+      </aside>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <!-- KEY FACTS -->
+  <section class="facts" aria-label="Infos">
+    <div class="wrap facts-grid">
+      <div class="card fact tilt rv">
+        <span class="ico pop" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></span>
+        <span class="pop"><small data-i18n="f1k">Tranche d’âge</small><strong data-i18n="f1v">De 3 à 6 ans</strong></span>
+      </div>
+      <a class="card fact tilt rv d1" href="#contact">
+        <span class="ico pop" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="pop"><small data-i18n="f2k">Adresse</small><strong data-i18n="f2v">Riad Cité, Immeuble L<br>Ouled Moussa</strong></span>
+      </a>
+      <a class="card fact tilt rv d2" href="tel:+213562866722">
+        <span class="ico pop" style="--c:var(--green-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="pop"><small data-i18n="f3k">Téléphone</small><strong><bdi>0562 86 67 22</bdi></strong></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approche">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow rv" data-i18n="apEyebrow">Notre approche</span>
+        <h2 class="rv d1" data-i18n="apTitle">Grandir à son rythme</h2>
+        <p class="lead rv d2" data-i18n="apLead">Chaque journée à Alif mêle jeu, découverte et vie en groupe, dans un cadre rassurant pensé pour les enfants de 3 à 6 ans.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card feature tilt rv" style="--c:var(--green)">
+          <div class="cube ar pop">أ</div>
+          <h3 class="pop" data-i18n="c1t">Éveil &amp; langage</h3>
+          <p class="pop" data-i18n="c1p">Histoires, comptines et premières lettres pour nourrir la curiosité et l’envie de s’exprimer.</p>
+          <span class="glow"></span>
+        </article>
+        <article class="card feature tilt rv d1" style="--c:var(--red)">
+          <div class="cube pop">1</div>
+          <h3 class="pop" data-i18n="c2t">Jeux &amp; découvertes</h3>
+          <p class="pop" data-i18n="c2p">Formes, couleurs, nombres et petites expériences : apprendre en manipulant et en s’amusant.</p>
+          <span class="glow"></span>
+        </article>
+        <article class="card feature tilt rv d2" style="--c:#fff;--fg:var(--green);--sh:#D3E3DA;--gc:var(--green)">
+          <div class="cube pop">A</div>
+          <h3 class="pop" data-i18n="c3t">Créativité</h3>
+          <p class="pop" data-i18n="c3p">Dessin, peinture, modelage et musique pour développer l’imagination et la motricité fine.</p>
+          <span class="glow"></span>
+        </article>
+        <article class="card feature tilt rv d3" style="--c:var(--gold)">
+          <div class="cube pop">★</div>
+          <h3 class="pop" data-i18n="c4t">Vivre ensemble</h3>
+          <p class="pop" data-i18n="c4p">Partager, attendre son tour, s’entraider : les premières règles de la vie en groupe, avec bienveillance.</p>
+          <span class="glow"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SNACK -->
+  <section id="gouter">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow rv" data-i18n="snEyebrow">Repas &amp; goûter</span>
+        <h2 class="rv d1" data-i18n="snTitle">Le goûter, préparé avec vous</h2>
+        <p class="lead rv d2" data-i18n="snLead">Pour bien organiser la journée de votre enfant, voici ce que l’équipe demande aux familles.</p>
+      </div>
+      <div class="snack">
+        <div class="card note tilt rv">
+          <span class="tag pop" data-i18n="noteTag">Le matin</span>
+          <h3 class="pop" data-i18n="noteTitle">Pas de collation prévue le matin</h3>
+          <p class="pop" data-i18n="noteP">Aucune collation n’est servie en matinée. Le moment gourmand de la journée, c’est le goûter de l’après-midi.</p>
+        </div>
+        <div class="card bag rv d1">
+          <div class="bag-head">
+            <h3 data-i18n="bagTitle">L’après-midi, dans le sac</h3>
+            <span data-i18n="bagTag">Chaque jour</span>
+          </div>
+          <div class="item" style="--c:var(--green)">
+            <span class="em" aria-hidden="true">🥛</span>
+            <div><strong data-i18n="i1t">Un produit laitier</strong><small data-i18n="i1s">yaourt, lait, fromage…</small></div>
+          </div>
+          <div class="item" style="--c:var(--red)">
+            <span class="em" aria-hidden="true">🍎</span>
+            <div><strong data-i18n="i2t">Un fruit</strong><small data-i18n="i2s">de saison, de préférence</small></div>
+          </div>
+          <div class="item" style="--c:var(--gold)">
+            <span class="em" aria-hidden="true">🥖</span>
+            <div><strong data-i18n="i3t">Un produit céréalier</strong><small data-i18n="i3s">pain, galette, etc.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLMENT -->
+  <section id="inscriptions">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow rv" data-i18n="inEyebrow">Inscriptions</span>
+        <h2 class="rv d1" data-i18n="inTitle">Rejoindre la famille Alif</h2>
+        <p class="lead rv d2" data-i18n="inLead">Horaires, tarifs et places disponibles sont communiqués directement par l’équipe, par téléphone ou lors de nos journées portes ouvertes.</p>
+      </div>
+      <div class="steps">
+        <div class="card step tilt rv" style="--c:var(--green)">
+          <div class="num pop">1</div>
+          <h3 class="pop" data-i18n="s1t">Prenez contact</h3>
+          <p class="pop" data-i18n="s1p">Appelez-nous au <bdi>0562 86 67 22</bdi> ou écrivez-nous par e-mail pour poser vos questions.</p>
+        </div>
+        <div class="card step tilt rv d1" style="--c:#fff;--fg:var(--green);--sh:#D3E3DA">
+          <div class="num pop">2</div>
+          <h3 class="pop" data-i18n="s2t">Venez nous rencontrer</h3>
+          <p class="pop" data-i18n="s2p">Découvrez les lieux et l’équipe, notamment lors de nos journées portes ouvertes.</p>
+        </div>
+        <div class="card step tilt rv d2" style="--c:var(--red)">
+          <div class="num pop">3</div>
+          <h3 class="pop" data-i18n="s3t">Finalisez l’inscription</h3>
+          <p class="pop" data-i18n="s3p">L’équipe vous présente les modalités et vous accompagne jusqu’à la rentrée de votre enfant.</p>
+        </div>
+      </div>
+      <div class="card banner rv">
+        <div>
+          <strong data-i18n="poTitle">Journées portes ouvertes</strong>
+          <p data-i18n="poP">Nous organisons régulièrement des portes ouvertes (comme en juillet 2026). Suivez nos réseaux pour connaître les prochaines dates.</p>
+        </div>
+        <a class="btn ghost" href="https://www.facebook.com/creche.alif.2025/" target="_blank" rel="noopener" data-i18n="poBtn">Voir les actualités</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow rv" data-i18n="ctEyebrow">Contact &amp; accès</span>
+        <h2 class="rv d1" data-i18n="ctTitle">Venez nous voir</h2>
+        <p class="lead rv d2" data-i18n="ctLead">La façade de la crèche est visible depuis la résidence Riad Cité.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card contact-list rv">
+          <a class="c-row" href="tel:+213562866722">
+            <span class="ico" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><small data-i18n="f3k">Téléphone</small><strong><bdi>0562 86 67 22</bdi></strong></span>
+          </a>
+          <a class="c-row" href="mailto:alifcontact.creche@gmail.com">
+            <span class="ico" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <span><small data-i18n="email">E-mail</small><strong><bdi>alifcontact.creche@gmail.com</bdi></strong></span>
+          </a>
+          <div class="c-row">
+            <span class="ico" style="--c:var(--green-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><small data-i18n="f2k">Adresse</small><strong data-i18n="addrFull">Résidence Riad Cité, Immeuble L<br>Ouled Moussa, Boumerdès, Algérie</strong></span>
+          </div>
+          <div class="socials">
+            <a class="btn sm" style="--bg:#4267D6;--sh:#2F4FAE" href="https://www.facebook.com/creche.alif.2025/" target="_blank" rel="noopener" data-i18n="fb">Facebook</a>
+            <a class="btn sm" style="--bg:#D9417A;--sh:#A82E5C" href="https://www.instagram.com/crechee_alif/" target="_blank" rel="noopener"><span data-i18n="ig">Instagram</span> <bdi>@crechee_alif</bdi></a>
+          </div>
+        </div>
+        <div class="card map rv d1">
+          <iframe title="Riad Cité, Ouled Moussa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=R%C3%A9sidence+Riad+City+Ouled+Moussa+Boumerd%C3%A8s+Alg%C3%A9rie&output=embed"></iframe>
+          <div class="cap"><span data-i18n="mapCap">Plan indicatif de la résidence Riad Cité</span><a href="https://www.google.com/maps/search/?api=1&query=R%C3%A9sidence+Riad+City+Ouled+Moussa+Boumerd%C3%A8s" target="_blank" rel="noopener" data-i18n="mapLink">Ouvrir dans Maps →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#accueil"><span class="logo" aria-hidden="true">أ</span><span data-i18n="brand">Crèche Alif</span></a>
+    <p>© <span class="yr">2026</span> <span data-i18n="foot">Crèche Alif · Riad Cité, Immeuble L, Ouled Moussa</span> · <a href="tel:+213562866722"><bdi>0562 86 67 22</bdi></a></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- Traductions arabes ---------- */
+const AR = {
+  brand:'روضة ألف', brandSub:'رياض سيتي · أولاد موسى',
+  nav1:'نهجنا التربوي', nav2:'اللمجة', nav3:'التسجيل', nav4:'اتصل بنا',
+  heroEyebrow:'روضة أطفال · من 3 إلى 6 سنوات',
+  heroTitle:'هنا، كل شيء يبدأ <span style="white-space:nowrap">بـ<span class="hl">ألف</span>.</span>',
+  heroLead:'مثل الحرف الأول من الأبجدية، ترافق روضة ألف طفلكم في خطواته الأولى: مكان دافئ للّعب والاكتشاف والنموّ، في قلب إقامة رياض سيتي بأولاد موسى.',
+  ctaCall:'اتصلوا بالروضة', ctaVisit:'التسجيل والزيارات',
+  chip1:'للأطفال من 3 إلى 6 سنوات', chip2:'إقامة رياض سيتي · العمارة L', chip3:'أولاد موسى، بومرداس',
+  badge:'المسوا المكعبات أو انقروا عليها: هي أيضاً تحب اللعب!',
+  f1k:'الفئة العمرية', f1v:'من 3 إلى 6 سنوات', f2k:'العنوان', f2v:'رياض سيتي، العمارة L<br>أولاد موسى', f3k:'الهاتف', email:'البريد الإلكتروني',
+  apEyebrow:'نهجنا التربوي', apTitle:'ينمو على إيقاعه',
+  apLead:'يجمع كل يوم في روضة ألف بين اللعب والاكتشاف والحياة الجماعية، في إطار مطمئن مصمَّم للأطفال من 3 إلى 6 سنوات.',
+  c1t:'الإيقاظ واللغة', c1p:'قصص وأناشيد وحروف أولى لتغذية الفضول والرغبة في التعبير.',
+  c2t:'ألعاب واكتشافات', c2p:'أشكال وألوان وأعداد وتجارب صغيرة: نتعلّم باللمس واللعب.',
+  c3t:'الإبداع', c3p:'رسم وتلوين وتشكيل وموسيقى لتنمية الخيال والمهارات اليدوية الدقيقة.',
+  c4t:'العيش معاً', c4p:'المشاركة، انتظار الدور، التعاون: أولى قواعد الحياة الجماعية، بكل لطف.',
+  snEyebrow:'الوجبات واللمجة', snTitle:'لمجة المساء، نحضّرها معكم',
+  snLead:'لتنظيم يوم طفلكم على أحسن وجه، إليكم ما يطلبه الفريق من العائلات.',
+  noteTag:'الصباح', noteTitle:'لا توجد لمجة صباحية',
+  noteP:'لا تُقدَّم أي لمجة في الفترة الصباحية. موعد اللمجة في اليوم هو بعد الظهر.',
+  bagTitle:'في المحفظة، بعد الظهر', bagTag:'كل يوم',
+  i1t:'منتَج من مشتقات الحليب', i1s:'ياغورت، حليب، جبن…',
+  i2t:'فاكهة', i2s:'من فواكه الموسم إن أمكن',
+  i3t:'منتَج من الحبوب', i3s:'خبز، كسرة، إلخ.',
+  inEyebrow:'التسجيل', inTitle:'انضمّوا إلى عائلة ألف',
+  inLead:'يُبلغكم الفريق مباشرةً بالمواعيد والأسعار والأماكن المتاحة، عبر الهاتف أو خلال أيام الأبواب المفتوحة.',
+  s1t:'تواصلوا معنا', s1p:'اتصلوا بنا على <bdi>0562 86 67 22</bdi> أو راسلونا عبر البريد الإلكتروني لطرح أسئلتكم.',
+  s2t:'تعالوا للتعرّف علينا', s2p:'اكتشفوا المكان والفريق، لا سيما خلال أيام الأبواب المفتوحة.',
+  s3t:'أتمّوا التسجيل', s3p:'يعرض عليكم الفريق الإجراءات ويرافقكم حتى التحاق طفلكم بالروضة.',
+  poTitle:'أيام الأبواب المفتوحة',
+  poP:'ننظّم بانتظام أياماً للأبواب المفتوحة (كما في جويلية 2026). تابعوا صفحاتنا لمعرفة المواعيد القادمة.',
+  poBtn:'آخر الأخبار',
+  ctEyebrow:'الاتصال والوصول', ctTitle:'تفضّلوا بزيارتنا', ctLead:'واجهة الروضة مرئية من داخل إقامة رياض سيتي.',
+  addrFull:'إقامة رياض سيتي، <span style="white-space:nowrap">العمارة L</span><br>أولاد موسى، بومرداس، الجزائر',
+  fb:'فيسبوك', ig:'إنستغرام',
+  mapCap:'مخطط تقريبي لإقامة رياض سيتي', mapLink:'فتح في الخرائط ←',
+  foot:'روضة ألف · رياض سيتي، العمارة L، أولاد موسى'
+};
+const TITLES = { fr: document.title, ar: 'روضة ألف · رياض سيتي، أولاد موسى (بومرداس)' };
+const i18nNodes = [...document.querySelectorAll('[data-i18n]')];
+i18nNodes.forEach(n => n.dataset.fr = n.innerHTML);
+const langBtn = document.getElementById('lang');
+
+function setLang(l, save) {
+  const ar = l === 'ar', root = document.documentElement;
+  root.lang = l; root.dir = ar ? 'rtl' : 'ltr';
+  i18nNodes.forEach(n => n.innerHTML = ar ? (AR[n.dataset.i18n] ?? n.dataset.fr) : n.dataset.fr);
+  document.title = TITLES[l];
+  langBtn.textContent = ar ? 'FR' : 'عربي';
+  langBtn.dataset.to = ar ? 'fr' : 'ar';
+  langBtn.lang = ar ? 'fr' : 'ar';
+  langBtn.setAttribute('aria-label', ar ? 'Lire en français' : 'اقرأ بالعربية');
+  document.querySelectorAll('.yr').forEach(y => y.textContent = new Date().getFullYear());
+  if (save) { try { localStorage.setItem('alif-lang', l); } catch (e) {} }
+  if (window.__alifRelayout) window.__alifRelayout();
+}
+langBtn.addEventListener('click', () => setLang(langBtn.dataset.to, true));
+(function initLang() {
+  let l = new URLSearchParams(location.search).get('lang');
+  if (!l) { try { l = localStorage.getItem('alif-lang'); } catch (e) {} }
+  if (!l && (navigator.language || '').toLowerCase().startsWith('ar')) l = 'ar';
+  setLang(l === 'ar' ? 'ar' : 'fr', false);
+})();
+
+/* ---------- UI ---------- */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+  document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false);
+}));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!REDUCE && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add('active');
+      el.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', (x * 100) + '%'); el.style.setProperty('--my', (y * 100) + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('active'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
+}
+
+/* ---------- Scène 3D ---------- */
+(function () {
+  if (!window.THREE) { document.body.classList.add('no3d'); return; }
+  const canvas = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { document.body.classList.add('no3d'); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xFAFAF6, 14, 30);
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+  camera.position.set(0, 0, 15);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfe6d8, .85));
+  const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(6, 9, 10); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd6dc, .4); rim.position.set(-8, -4, 5); scene.add(rim);
+
+  // [fond, lettre, voile intérieur]
+  const PAL = [
+    ['#0B7A43', '#FFFFFF', 'rgba(255,255,255,.2)'],
+    ['#D21034', '#FFFFFF', 'rgba(255,255,255,.2)'],
+    ['#FFFFFF', '#0B7A43', 'rgba(11,122,67,.08)'],
+    ['#FFFFFF', '#D21034', 'rgba(210,16,52,.07)'],
+    ['#F2B233', '#FFFFFF', 'rgba(255,255,255,.22)']
+  ];
+  const BALLS = ['#0B7A43', '#D21034', '#FFFFFF', '#F2B233', '#13A05C'];
+  const isAr = c => /[\u0600-\u06FF]/.test(c);
+
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function faceTex(ch, p) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = p[0]; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = p[2]; rr(g, 22, 22, 212, 212, 46); g.fill();
+    g.fillStyle = p[1]; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = isAr(ch) ? "700 168px 'Baloo Bhaijaan 2', sans-serif" : "700 150px 'Fredoka', sans-serif";
+    g.shadowColor = 'rgba(0,0,0,.15)'; g.shadowOffsetY = 6; g.shadowBlur = 4;
+    g.fillText(ch, 128, isAr(ch) ? 150 : 140);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  function roundedBox(s, r, seg) {
+    const geo = new THREE.BoxGeometry(s, s, s, seg, seg, seg);
+    const p = geo.attributes.position, n = geo.attributes.normal, h = s / 2 - r;
+    const v = new THREE.Vector3(), c = new THREE.Vector3(), d = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      c.set(THREE.MathUtils.clamp(v.x, -h, h), THREE.MathUtils.clamp(v.y, -h, h), THREE.MathUtils.clamp(v.z, -h, h));
+      d.subVectors(v, c); if (d.lengthSq() < 1e-8) continue; d.normalize();
+      p.setXYZ(i, c.x + d.x * r, c.y + d.y * r, c.z + d.z * r); n.setXYZ(i, d.x, d.y, d.z);
+    }
+    p.needsUpdate = n.needsUpdate = true; return geo;
+  }
+  const EXT = { depth: .22, bevelEnabled: true, bevelThickness: .12, bevelSize: .09, bevelSegments: 5, curveSegments: 40 };
+  function starGeo(R = .62, r = .26) {
+    const s = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, rad = i % 2 ? r : R; i ? s.lineTo(Math.cos(a) * rad, Math.sin(a) * rad) : s.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+    const g = new THREE.ExtrudeGeometry(s, EXT); g.center(); return g;
+  }
+  // Croissant (ouvert vers la droite, comme sur le drapeau)
+  function crescentGeo() {
+    const R = 1, r = .8, dx = .3;
+    const xi = (R * R - r * r + dx * dx) / (2 * dx), yi = Math.sqrt(R * R - xi * xi);
+    const t1 = Math.atan2(yi, xi), t2 = Math.atan2(yi, xi - dx);
+    const s = new THREE.Shape();
+    s.moveTo(xi, yi);
+    s.absarc(0, 0, R, t1, Math.PI * 2 - t1, false);
+    s.absarc(dx, 0, r, -t2, t2, true);
+    const g = new THREE.ExtrudeGeometry(s, { ...EXT, depth: .26 }); g.translate(0, 0, -.13); return g;
+  }
+
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const LETTERS = [['أ', 'A', '1'], ['ب', 'B', '2'], ['ت', 'C', '3'], ['ل', 'ف', '★'], ['ث', 'D', '4'], ['ج', 'E', '5'], ['د', 'ر', '6']];
+  const objs = [];
+  const RANGE = 44;
+  const mobile = innerWidth < 760;
+  const boxGeo = roundedBox(1.5, .26, 10), ballGeo = new THREE.SphereGeometry(.55, 36, 36),
+        ringGeo = new THREE.TorusGeometry(.55, .22, 24, 64), sGeo = starGeo();
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  const mat = col => new THREE.MeshStandardMaterial({ color: lin(col), roughness: .32, metalness: 0 });
+  const blockMats = (L, p) => [0, 1, 2, 0, 1, 2].map(k => new THREE.MeshStandardMaterial({ map: faceTex(L[k], p), roughness: .42 }));
+
+  function place(mesh, nx, y, z, s, calm) {
+    mesh.userData = { nx, by: y, z, s, sp: .3 + rnd() * .6, ph: rnd() * 6.28, rx: (rnd() - .5) * (calm ? .15 : .5), ry: (rnd() - .5) * (calm ? .3 : .6), pop: 0, spin: 0 };
+    mesh.scale.setScalar(s);
+    if (!calm) mesh.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6);
+    scene.add(mesh); objs.push(mesh);
+  }
+
+  function build() {
+    // Croissant + étoile rouges (héros)
+    const flag = new THREE.Group();
+    const red = new THREE.MeshStandardMaterial({ color: lin('#D21034'), roughness: .3 });
+    flag.add(new THREE.Mesh(crescentGeo(), red));
+    const st = new THREE.Mesh(starGeo(.42, .17), red); st.position.set(.55, 0, 0); st.rotation.z = -Math.PI / 10; flag.add(st);
+    flag.rotation.set(.15, -.35, -.2);
+    place(flag, mobile ? .55 : .62, mobile ? 5.3 : .6, .5, mobile ? .9 : 1.5, true);
+
+    const hero = [[.5, 3, -.5, 1.1], [.95, -1.2, -1.5, 1], [.4, -2.8, 1, .85], [.98, 3.4, -3, .8]];
+    const heroPal = [0, 2, 1, 4];
+    hero.forEach((h, i) => {
+      place(new THREE.Mesh(boxGeo, blockMats(LETTERS[i], PAL[heroPal[i]])),
+        mobile ? (i % 2 ? .8 : -.8) : h[0], mobile ? h[1] * .9 + (i % 2 ? 3 : -4.5) : h[1], h[2], h[3] * (mobile ? .65 : 1));
+    });
+    const count = mobile ? 16 : 30;
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 ? 1 : -1, nx = side * (mobile ? .55 + rnd() * .45 : .86 + rnd() * .22),
+            y = -5 - (i / count) * (RANGE + 2) - rnd() * 2, z = -1 - rnd() * 5, type = i % 5;
+      let m;
+      if (type === 0 || type === 3) m = new THREE.Mesh(boxGeo, blockMats(LETTERS[Math.floor(rnd() * LETTERS.length)], PAL[Math.floor(rnd() * PAL.length)]));
+      else if (type === 4) m = new THREE.Mesh(sGeo, mat(rnd() < .7 ? '#D21034' : '#0B7A43'));
+      else m = new THREE.Mesh(type === 1 ? ballGeo : ringGeo, mat(BALLS[Math.floor(rnd() * BALLS.length)]));
+      place(m, nx, y, z, (mobile ? .6 : .8) + rnd() * .5);
+    }
+    for (let i = 0; i < (mobile ? 4 : 8); i++) {
+      place(new THREE.Mesh(ballGeo, mat(BALLS[i % BALLS.length])),
+        mobile ? (rnd() - .5) * 1.8 : .2 + rnd() * .8, 4.5 - rnd() * 9, -2 - rnd() * 4, .3 + rnd() * .35);
+    }
+  }
+
+  let halfW = 8, narrow = innerWidth < 860;
+  function layout() {
+    const mirror = document.documentElement.dir === 'rtl' ? -1 : 1;
+    objs.forEach(o => o.position.x = mirror * o.userData.nx * halfW * .92 * (camera.position.z - o.userData.z) / camera.position.z);
+  }
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+    narrow = w < 860; layout();
+    if (REDUCE) render();
+  }
+  window.__alifRelayout = () => { layout(); if (REDUCE) render(); };
+
+  const mouse = { x: 0, y: 0 }, cam = { x: 0, y: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
+
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,input,iframe,.card')) return;
+    v2.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1));
+    ray.setFromCamera(v2, camera);
+    const hit = ray.intersectObjects(objs, true)[0];
+    if (hit) { let o = hit.object; while (o.parent && !objs.includes(o)) o = o.parent; o.userData.pop = 1; o.userData.spin = 12; }
+  });
+
+  let lastScroll = scrollY, scrollVel = 0, t0 = performance.now(), running = true;
+  const scrollFrac = () => { const m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? scrollY / m : 0; };
+  const render = () => renderer.render(scene, camera);
+
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min((now - t0) / 1000, .05), t = now / 1000; t0 = now;
+    scrollVel += ((scrollY - lastScroll) * .02 - scrollVel) * .2; lastScroll = scrollY;
+    const ty = -scrollFrac() * RANGE;
+    cam.x += (mouse.x * .9 - cam.x) * .05; cam.y += (ty + mouse.y * .6 - cam.y) * .08;
+    camera.position.x = cam.x; camera.position.y = cam.y; camera.lookAt(cam.x * .4, cam.y, 0);
+    for (const o of objs) {
+      const u = o.userData;
+      o.position.y = u.by + Math.sin(t * u.sp + u.ph) * .35;
+      o.position.z = u.z + Math.cos(t * u.sp * .8 + u.ph) * .25;
+      const boost = 1 + Math.abs(scrollVel) * 2 + u.spin;
+      o.rotation.x += u.rx * dt * boost; o.rotation.y += u.ry * dt * boost;
+      u.spin *= .93; u.pop *= .9;
+      o.scale.setScalar(u.s * (1 + Math.sin(u.pop * Math.PI) * .35));
+    }
+    if (narrow) canvas.style.opacity = Math.max(.4, 1 - scrollY / innerHeight * .8).toFixed(2);
+    render(); requestAnimationFrame(frame);
+  }
+
+  const fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.race([Promise.all([document.fonts.load("700 100px 'Fredoka'"), document.fonts.load("700 100px 'Baloo Bhaijaan 2'", 'أبت')]), new Promise(r => setTimeout(r, 2500))])
+    : Promise.resolve();
+
+  fontsReady.then(() => {
+    build(); resize();
+    addEventListener('resize', resize);
+    if (REDUCE) { addEventListener('scroll', () => { camera.position.y = -scrollFrac() * RANGE; camera.lookAt(0, camera.position.y, 0); render(); }, { passive: true }); render(); }
+    else requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', () => {
+      if (REDUCE) return;
+      running = !document.hidden; if (running) { t0 = performance.now(); requestAnimationFrame(frame); }
+    });
+  }).catch(() => document.body.classList.add('no3d'));
+})();
+</script>
+</body>
+</html>
